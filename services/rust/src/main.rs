@@ -122,8 +122,7 @@ async fn main() {
 
     let relay_key = env::var("RUST_RELAY_KEY").expect("RUST_RELAY_KEY must be configured");
     let baileys_key = env::var("BAILEYS_API_KEY").expect("BAILEYS_API_KEY must be configured");
-    let baileys_url =
-        env::var("BAILEYS_URL").unwrap_or_else(|_| "http://baileys:3001".to_string());
+    let baileys_url = env::var("BAILEYS_URL").unwrap_or_else(|_| "http://baileys:3001".to_string());
     let port = env::var("PORT")
         .unwrap_or_else(|_| "3002".to_string())
         .parse::<u16>()
