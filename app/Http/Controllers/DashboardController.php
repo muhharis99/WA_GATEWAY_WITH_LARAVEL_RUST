@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\MessageLog;
-use App\\Models\\WhatsAppSession;
-use App\\Services\\BaileysClient;
-use Illuminate\\View\\View;
+use App\Models\MessageLog;
+use App\Models\WhatsAppSession;
+use App\Services\BaileysClient;
+use Illuminate\View\View;
 use Throwable;
 
 class DashboardController extends Controller
