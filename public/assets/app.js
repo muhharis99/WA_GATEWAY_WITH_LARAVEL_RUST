@@ -1,0 +1,1 @@
+// No client-side credentials are stored in the browser.
