@@ -85,6 +85,14 @@ function Ensure-LocalEnvFile {
     }
 }
 
+$cargoBin = Join-Path $env:USERPROFILE ".cargo\bin"
+if (Test-Path (Join-Path $cargoBin "cargo.exe")) {
+    # Git Bash may launch PowerShell with an older PATH inherited from before Rustup was installed.
+    if (($env:Path -split ";") -notcontains $cargoBin) {
+        $env:Path = "$cargoBin;$env:Path"
+    }
+}
+
 Write-Host "Checking Laragon native requirements..." -ForegroundColor Cyan
 foreach ($command in @("php", "composer", "node", "npm", "cargo", "rustc")) {
     Assert-Command $command
