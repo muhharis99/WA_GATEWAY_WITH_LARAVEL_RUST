@@ -41,10 +41,10 @@ function Merge-MissingEnvValues {
     param([string]$CurrentContent, [string]$TemplateContent)
 
     $missingLines = New-Object System.Collections.Generic.List[string]
-    foreach ($line in ($TemplateContent -split "`r?`n")) {
-        if ($line -match '^\\s*([A-Za-z_][A-Za-z0-9_]*)=') {
+    foreach ($line in ($TemplateContent -split "\r?\n")) {
+        if ($line -match '^\s*([A-Za-z_][A-Za-z0-9_]*)=') {
             $key = $Matches[1]
-            $pattern = "(?m)^\\s*" + [regex]::Escape($key) + "="
+            $pattern = "(?m)^\s*" + [regex]::Escape($key) + "="
             if (-not [regex]::IsMatch($CurrentContent, $pattern)) {
                 $missingLines.Add($line)
             }
