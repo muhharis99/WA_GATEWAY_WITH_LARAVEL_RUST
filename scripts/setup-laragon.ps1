@@ -36,6 +36,29 @@ function Set-EnvValue {
     return ($Content.TrimEnd() + [Environment]::NewLine + $line + [Environment]::NewLine)
 }
 
+
+function Merge-MissingEnvValues {
+    param([string]$CurrentContent, [string]$TemplateContent)
+
+    $missingLines = New-Object System.Collections.Generic.List[string]
+    foreach ($line in ($TemplateContent -split "`r?`n")) {
+        if ($line -match '^\\s*([A-Za-z_][A-Za-z0-9_]*)=') {
+            $key = $Matches[1]
+            $pattern = "(?m)^\\s*" + [regex]::Escape($key) + "="
+            if (-not [regex]::IsMatch($CurrentContent, $pattern)) {
+                $missingLines.Add($line)
+            }
+        }
+    }
+
+    if ($missingLines.Count -eq 0) {
+        return $CurrentContent
+    }
+
+    $append = $missingLines -join [Environment]::NewLine
+    return ($CurrentContent.TrimEnd() + [Environment]::NewLine + $append + [Environment]::NewLine)
+}
+
 function Write-Utf8NoBom {
     param([string]$Path, [string]$Content)
     $encoding = [System.Text.UTF8Encoding]::new($false)
@@ -86,6 +109,12 @@ $rootEnvPath = Join-Path $ProjectRoot ".env"
 $rootTemplatePath = Join-Path $ProjectRoot ".env.laragon.example"
 Ensure-LocalEnvFile -Path $rootEnvPath -TemplatePath $rootTemplatePath
 $rootEnv = [System.IO.File]::ReadAllText($rootEnvPath)
+$rootTemplate = [System.IO.File]::ReadAllText($rootTemplatePath)
+
+# Preserve values already configured by the user (especially MySQL settings),
+# while adding any missing Laravel/service settings from the Laragon template.
+$rootEnv = Merge-MissingEnvValues -CurrentContent $rootEnv -TemplateContent $rootTemplate
+Write-Utf8NoBom -Path $rootEnvPath -Content $rootEnv
 
 $baileysKey = Read-EnvValue -Content $rootEnv -Name "BAILEYS_API_KEY"
 if ([string]::IsNullOrWhiteSpace($baileysKey) -or $baileysKey.StartsWith("CHANGE_")) {
