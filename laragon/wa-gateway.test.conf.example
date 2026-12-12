@@ -1,0 +1,17 @@
+# Copy this file to:
+# C:/laragon/etc/apache2/sites-enabled/wa-gateway.test.conf
+#
+# This example assumes the repository is located at:
+# C:/laragon/www/WA_GATEWAY_WITH_LARAVEL_RUST
+# Adjust both paths if your Laragon folder or project directory differs.
+
+<VirtualHost *:80>
+    ServerName wa-gateway.test
+    DocumentRoot "C:/laragon/www/WA_GATEWAY_WITH_LARAVEL_RUST/public"
+
+    <Directory "C:/laragon/www/WA_GATEWAY_WITH_LARAVEL_RUST/public">
+        AllowOverride All
+        Options FollowSymLinks
+        Require all granted
+    </Directory>
+</VirtualHost>

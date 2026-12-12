@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 !.env.testing.example
+!.env.laragon.example
 *.pem
 *.key
 *.p12

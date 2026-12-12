@@ -116,13 +116,18 @@ async fn send_message(
 
 #[tokio::main]
 async fn main() {
+    // Load the local .env file for native Windows/Linux runs.
+    // Docker and production environments can still supply variables directly.
+    let _ = dotenvy::dotenv();
+
     tracing_subscriber::fmt()
         .with_env_filter(env::var("RUST_LOG").unwrap_or_else(|_| "info".to_string()))
         .init();
 
     let relay_key = env::var("RUST_RELAY_KEY").expect("RUST_RELAY_KEY must be configured");
     let baileys_key = env::var("BAILEYS_API_KEY").expect("BAILEYS_API_KEY must be configured");
-    let baileys_url = env::var("BAILEYS_URL").unwrap_or_else(|_| "http://baileys:3001".to_string());
+    let baileys_url =
+        env::var("BAILEYS_URL").unwrap_or_else(|_| "http://127.0.0.1:3001".to_string());
     let port = env::var("PORT")
         .unwrap_or_else(|_| "3002".to_string())
         .parse::<u16>()
@@ -149,7 +154,7 @@ async fn main() {
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
-    let address = SocketAddr::from(([0, 0, 0, 0], port));
+    let address = SocketAddr::from(([127, 0, 0, 1], port));
     let listener = tokio::net::TcpListener::bind(address)
         .await
         .expect("TCP listener could not bind");
