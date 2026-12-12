@@ -39,6 +39,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
+      HOST: 0.0.0.0
       BAILEYS_API_KEY: ${BAILEYS_API_KEY:?Set BAILEYS_API_KEY in .env}
       AUTH_DIR: /app/data/auth
       CORS_ORIGIN: ${APP_URL:-http://localhost:8000}
@@ -53,6 +54,7 @@ services:
     restart: unless-stopped
     environment:
       PORT: 3002
+      BIND_ADDRESS: 0.0.0.0
       RUST_RELAY_KEY: ${RUST_RELAY_KEY:?Set RUST_RELAY_KEY in .env}
       BAILEYS_API_KEY: ${BAILEYS_API_KEY:?Set BAILEYS_API_KEY in .env}
       BAILEYS_URL: http://baileys:3001

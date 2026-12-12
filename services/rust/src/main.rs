@@ -154,7 +154,10 @@ async fn main() {
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
-    let address = SocketAddr::from(([127, 0, 0, 1], port));
+    let bind_address = env::var("BIND_ADDRESS").unwrap_or_else(|_| "0.0.0.0".to_string());
+    let address = format!("{bind_address}:{port}")
+        .parse::<SocketAddr>()
+        .expect("BIND_ADDRESS and PORT must form a valid socket address");
     let listener = tokio::net::TcpListener::bind(address)
         .await
         .expect("TCP listener could not bind");

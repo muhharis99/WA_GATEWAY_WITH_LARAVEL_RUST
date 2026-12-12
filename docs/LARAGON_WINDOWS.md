@@ -16,11 +16,11 @@ PHP 8.4 kompatibel dengan kebutuhan project Laravel 13 (PHP 8.3+). PHP Thread Sa
 
 Pastikan MySQL di Laragon berstatus started dan port-nya 3307. Buka Laragon Database tool, lalu jalankan:
 
-\`\`\`sql
+```sql
 CREATE DATABASE wa_gateway
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-\`\`\`
+```
 
 Jika instalasi MySQL Anda memakai user/password selain root tanpa password, sesuaikan nilai DB_USERNAME dan DB_PASSWORD pada file .env setelah template disalin.
 
@@ -28,15 +28,15 @@ Jika instalasi MySQL Anda memakai user/password selain root tanpa password, sesu
 
 Letakkan repository di:
 
-\`\`\`text
+```text
 C:\laragon\www\WA_GATEWAY_WITH_LARAVEL_RUST
-\`\`\`
+```
 
 Buka Laragon Terminal, masuk ke direktori tersebut, lalu jalankan:
 
-\`\`\`powershell
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\setup-laragon.ps1
-\`\`\`
+```
 
 Setup script akan:
 - Memeriksa PHP 8.3+, ekstensi pdo_mysql, Composer, Node.js 20+, npm, dan Rust/Cargo.
@@ -50,31 +50,31 @@ Password administrator akan ditampilkan pada akhir script. Simpan password terse
 
 Bila database belum siap, buat database terlebih dahulu. Jika Anda hanya ingin menyiapkan dependencies tanpa menjalankan migration, gunakan:
 
-\`\`\`powershell
+```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\setup-laragon.ps1 -SkipMigrations
-\`\`\`
+```
 
 Setelah database siap, jalankan:
 
-\`\`\`powershell
+```powershell
 php artisan migrate --seed
-\`\`\`
+```
 
 ## 3. Konfigurasikan Apache
 
 Copy file laragon/wa-gateway.test.conf.example ke:
 
-\`\`\`text
+```text
 C:\laragon\etc\apache2\sites-enabled\wa-gateway.test.conf
-\`\`\`
+```
 
 Contoh konfigurasi mengasumsikan project berada pada folder Laragon yang disebutkan sebelumnya. Bila lokasi berbeda, ubah DocumentRoot dan Directory agar menunjuk ke folder project public, bukan root repository.
 
 Tambahkan baris berikut ke file Windows hosts jika belum tersedia (jalankan editor sebagai Administrator):
 
-\`\`\`text
+```text
 127.0.0.1 wa-gateway.test
-\`\`\`
+```
 
 Pastikan Apache memuat mod_rewrite dan konfigurasi Directory mengizinkan AllowOverride All. File public/.htaccess sudah disertakan untuk mengarahkan URL aplikasi ke Laravel front controller.
 
@@ -84,9 +84,9 @@ Reload Apache melalui menu Laragon. Buka http://wa-gateway.test/up untuk memasti
 
 Jalankan dari root repository:
 
-\`\`\`bat
+```bat
 scripts\start-laragon-services.bat
-\`\`\`
+```
 
 Dua jendela terminal akan terbuka:
 - Baileys pada 127.0.0.1:3001.

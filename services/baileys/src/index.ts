@@ -10,6 +10,7 @@ import makeWASocket, { Browsers, DisconnectReason, useMultiFileAuthState, type W
 const logger = pino({ level: process.env.LOG_LEVEL ?? 'info' });
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
+const host = process.env.HOST ?? '0.0.0.0';
 const apiKey = process.env.BAILEYS_API_KEY ?? '';
 const authDir = process.env.AUTH_DIR ?? path.resolve('data/auth');
 
@@ -144,4 +145,4 @@ async function shutdown(): Promise<void> { for (const runtime of sessions.values
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
 if (apiKey.length < 32) throw new Error('BAILEYS_API_KEY must contain at least 32 characters.');
 await mkdir(authDir, { recursive: true });
-app.listen(port, '0.0.0.0', () => logger.info({ port }, 'Baileys service listening'));
+app.listen(port, host, () => logger.info({ host, port }, 'Baileys service listening'));

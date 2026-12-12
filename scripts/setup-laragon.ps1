@@ -27,16 +27,13 @@ function Read-EnvValue {
 function Set-EnvValue {
     param([string]$Content, [string]$Name, [string]$Value)
     $pattern = "(?m)^" + [regex]::Escape($Name) + "=.*$"
-    $replacement = [System.Text.RegularExpressions.MatchEvaluator]{
-        param($match)
-        return ($Name + "=" + $Value)
-    }.GetNewClosure()
+    $line = $Name + "=" + $Value
 
     if ([regex]::IsMatch($Content, $pattern)) {
-        return [regex]::Replace($Content, $pattern, $replacement)
+        return [regex]::Replace($Content, $pattern, $line)
     }
 
-    return ($Content.TrimEnd() + [Environment]::NewLine + $Name + "=" + $Value + [Environment]::NewLine)
+    return ($Content.TrimEnd() + [Environment]::NewLine + $line + [Environment]::NewLine)
 }
 
 function Write-Utf8NoBom {
